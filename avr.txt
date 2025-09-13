@@ -1,0 +1,24 @@
+const int ledPin = 2;
+const int buzzerPin = 3;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+  pinMode(buzzerPin, OUTPUT);
+}
+
+void loop() {
+  long distance = 45;
+
+  if(distance <= 50){
+    digitalWrite(ledPin, !digitalRead(ledPin));
+    long buzzerTime = distance * 10;
+    digitalWrite(buzzerPin, HIGH);
+    delay(buzzerTime);
+    digitalWrite(buzzerPin, LOW);
+    delay(buzzerTime);
+  } else {
+    digitalWrite(ledPin, LOW);
+    digitalWrite(buzzerPin, LOW);
+    delay(100);
+  }
+}
